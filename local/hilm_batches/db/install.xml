@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/hilm_batches/db" VERSION="20261201" COMMENT="XMLDB schema for HILM Batch-Based Learning, Payment-to-Batch Enrollment, Lecture Releases, and Audit Log">
+  <TABLES>
+    <TABLE NAME="local_hilm_batches" COMMENT="Time-bound teacher-led batches decoupled from reusable Moodle courses">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="groupid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="Linked Moodle Group ID for batch isolation"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="teacherid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="Single main teacher per batch"/>
+        <FIELD NAME="startdate" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="enddate" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="classdays" TYPE="char" LENGTH="100" NOTNULL="false" COMMENT="e.g. Mon, Wed, Fri"/>
+        <FIELD NAME="classtiming" TYPE="char" LENGTH="100" NOTNULL="false" COMMENT="e.g. 19:00 - 20:30 UTC"/>
+        <FIELD NAME="maxstudents" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="30"/>
+        <FIELD NAME="totalsessions" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="50"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="upcoming" COMMENT="upcoming|active|completed|archived"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_courseid" UNIQUE="false" FIELDS="courseid"/>
+        <INDEX NAME="idx_teacherid" UNIQUE="false" FIELDS="teacherid"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_hilm_enrollments" COMMENT="Separated Enrollment, Payment Verification, and Batch Assignment workflow">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="batchid" TYPE="int" LENGTH="10" NOTNULL="false" COMMENT="Assigned by Admin after payment verification"/>
+        <FIELD NAME="paymentmethod" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="online" COMMENT="online|bank_transfer|cash|other"/>
+        <FIELD NAME="amount" TYPE="number" LENGTH="10" DECIMALS="2" NOTNULL="true" DEFAULT="0.00"/>
+        <FIELD NAME="currency" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="USD"/>
+        <FIELD NAME="paymentref" TYPE="char" LENGTH="128" NOTNULL="false"/>
+        <FIELD NAME="paymentstatus" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="pending" COMMENT="pending|verified|rejected"/>
+        <FIELD NAME="enrollmentstatus" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="pending_payment" COMMENT="pending_payment|waiting_batch|active|suspended|completed"/>
+        <FIELD NAME="verifiedby" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_user_course" UNIQUE="false" FIELDS="userid, courseid"/>
+        <INDEX NAME="idx_enroll_status" UNIQUE="false" FIELDS="enrollmentstatus"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_hilm_lecture_releases" COMMENT="Admin-controlled recorded lecture release per batch (Section 15)">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="batchid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="Moodle course_modules ID for the recorded lecture"/>
+        <FIELD NAME="lecturenumber" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="released" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" COMMENT="0=Locked, 1=Released"/>
+        <FIELD NAME="releasedby" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="timereleased" TYPE="int" LENGTH="10" NOTNULL="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_batch_cm" UNIQUE="true" FIELDS="batchid, cmid"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_hilm_audit_log" COMMENT="Institutional audit trail for enrollments, payments, batches, and lecture releases (Section 25)">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="actorid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="action" TYPE="char" LENGTH="100" NOTNULL="true"/>
+        <FIELD NAME="entitytype" TYPE="char" LENGTH="60" NOTNULL="true"/>
+        <FIELD NAME="entityid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="oldvalue" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="newvalue" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_action_time" UNIQUE="false" FIELDS="action, timecreated"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_hilm_zoom_invites" COMMENT="Zoom live class invitations sent by Teachers to entire Batches or Individual Students">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="teacherid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="batchid" TYPE="int" LENGTH="10" NOTNULL="false" COMMENT="Set when targeting a full batch"/>
+        <FIELD NAME="targettype" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="batch" COMMENT="batch|individual"/>
+        <FIELD NAME="topic" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="starttime" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="duration" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="60"/>
+        <FIELD NAME="joinurl" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="meetingid" TYPE="char" LENGTH="64" NOTNULL="false"/>
+        <FIELD NAME="passcode" TYPE="char" LENGTH="64" NOTNULL="false"/>
+        <FIELD NAME="notes" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_zoom_course" UNIQUE="false" FIELDS="courseid, starttime"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_hilm_zoom_invite_users" COMMENT="Targeted student recipients for each Zoom live class invitation">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="inviteid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="notified" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_invite_user" UNIQUE="true" FIELDS="inviteid, userid"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

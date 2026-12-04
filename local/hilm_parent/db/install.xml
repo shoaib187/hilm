@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/hilm_parent/db" VERSION="20261201" COMMENT="XMLDB schema for HILM Parent-Student links and isolated Parent-Teacher Q&amp;A">
+  <TABLES>
+    <TABLE NAME="local_hilm_parent_links" COMMENT="Admin-approved Parent to Student relationships (Section 5)">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="parentid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="studentid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="relation" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="Parent"/>
+        <FIELD NAME="approved" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="approvedby" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_parent_student" UNIQUE="true" FIELDS="parentid, studentid"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_hilm_parent_qa" COMMENT="Separate Parent-Teacher progress questions monitored by Admin (Section 18)">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="parentid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="studentid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="batchid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="teacherid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="question" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="answer" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="open" COMMENT="open|answered|closed"/>
+        <FIELD NAME="timeasked" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timeanswered" TYPE="int" LENGTH="10" NOTNULL="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_parent_qa" UNIQUE="false" FIELDS="parentid, status"/>
+        <INDEX NAME="idx_teacher_qa" UNIQUE="false" FIELDS="teacherid, status"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

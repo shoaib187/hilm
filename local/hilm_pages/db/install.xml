@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/hilm_pages/db" VERSION="20261204" COMMENT="Contact Us inquiry messages table for HILM Institute">
+  <TABLES>
+    <TABLE NAME="local_hilm_contact_messages" COMMENT="Public Contact Us messages submitted by visitors and users">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="ticketref" TYPE="char" LENGTH="32" NOTNULL="true"/>
+        <FIELD NAME="fullname" TYPE="char" LENGTH="150" NOTNULL="true"/>
+        <FIELD NAME="email" TYPE="char" LENGTH="150" NOTNULL="true"/>
+        <FIELD NAME="subject" TYPE="char" LENGTH="255" NOTNULL="false"/>
+        <FIELD NAME="message" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="new" COMMENT="new|replied|resolved"/>
+        <FIELD NAME="adminreply" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timereplied" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_ticketref" UNIQUE="true" FIELDS="ticketref"/>
+        <INDEX NAME="idx_status" UNIQUE="false" FIELDS="status"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

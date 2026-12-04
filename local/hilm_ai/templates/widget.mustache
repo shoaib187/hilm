@@ -1,0 +1,59 @@
+{{!
+    @template local_hilm_ai/widget
+    Floating permission-aware HILM AI Assistant widget.
+}}
+<div id="hilm-ai-widget" style="position: fixed; bottom: 70px; right: 22px; z-index: 1050;">
+    <button type="button" id="hilmAiToggle" class="btn rounded-circle shadow-lg d-flex align-items-center justify-content-center"
+            style="width: 58px; height: 58px; background: linear-gradient(135deg, #0D2448, #1C396E); border: 2px solid #C6A15B; color: #E4C78A;"
+            aria-label="Open HILM AI Assistant">
+        <i class="fa fa-comments fs-4"></i>
+    </button>
+
+    <div id="hilmAiPanel" class="card shadow-lg d-none mt-2" style="width: 340px; position: absolute; bottom: 70px; right: 0; overflow: hidden;">
+        <div class="p-3 text-white d-flex justify-content-between align-items-center"
+             style="background: linear-gradient(135deg, #031329, #1C396E); border-bottom: 2px solid #C6A15B;">
+            <div>
+                <div class="fw-bold font-display fs-5 lh-1">Hilm AI Guide</div>
+                <small style="color: #E4C78A; font-size: 0.72rem;">Read-Only &middot; Permission-Aware</small>
+            </div>
+            <button type="button" id="hilmAiClose" class="btn btn-sm text-white-50">&times;</button>
+        </div>
+        <div id="hilmAiMessages" class="p-3 small" style="height: 240px; overflow-y: auto; background: #FAF8F3;">
+            <div class="p-2 px-3 rounded-3 bg-white border mb-2">
+                Assalamu Alaikum! Ask about available courses, enrollment workflow, live schedules, or donations.
+            </div>
+        </div>
+        <form id="hilmAiForm" class="p-2 bg-white border-top d-flex gap-2">
+            <input type="text" id="hilmAiInput" class="form-control form-control-sm" placeholder="Ask a question..." required>
+            <button type="submit" class="btn btn-primary btn-sm px-3"><i class="fa fa-paper-plane"></i></button>
+        </form>
+    </div>
+</div>
+<script>
+(function() {
+    var toggle = document.getElementById('hilmAiToggle');
+    var panel = document.getElementById('hilmAiPanel');
+    var closeBtn = document.getElementById('hilmAiClose');
+    var form = document.getElementById('hilmAiForm');
+    var input = document.getElementById('hilmAiInput');
+    var msgs = document.getElementById('hilmAiMessages');
+    if (!toggle || !panel) return;
+    toggle.addEventListener('click', function() { panel.classList.toggle('d-none'); });
+    closeBtn.addEventListener('click', function() { panel.classList.add('d-none'); });
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var q = input.value.trim();
+        if (!q) return;
+        msgs.innerHTML += '<div class="p-2 px-3 rounded-3 text-white mb-2 ms-auto" style="background:#1C396E; max-width:85%;">' + q.replace(/</g,'&lt;') + '</div>';
+        input.value = '';
+        if (window.require) {
+            window.require(['core/ajax'], function(Ajax) {
+                Ajax.call([{ methodname: 'local_hilm_ai_ask', args: { prompt: q } }])[0].done(function(res) {
+                    msgs.innerHTML += '<div class="p-2 px-3 rounded-3 bg-white border mb-2">' + res.reply + '</div>';
+                    msgs.scrollTop = msgs.scrollHeight;
+                });
+            });
+        }
+    });
+})();
+</script>

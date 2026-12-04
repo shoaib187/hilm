@@ -1,0 +1,110 @@
+{{!
+    @template theme_hilm/navbar
+    Exact HILM Reference Navigation Bar with Diamond LogoMark, Dropdown Menus, Search, Language, Donate & local_hilm_button Sign In.
+}}
+<header class="hilm-header" id="hilmHeader">
+    <div class="container hilm-header-inner">
+        {{! Left: Gold Diamond LogoMark + Hilm Wordmark }}
+        <a href="{{urls.home}}" class="hilm-brand">
+            <svg viewBox="0 0 40 40" fill="none" class="hilm-logomark" aria-hidden="true">
+                <rect x="20" y="4" width="22.6" height="22.6" transform="rotate(45 20 20)" stroke="#C6A15B" stroke-width="1.6" />
+                <rect x="20" y="10.5" width="13.4" height="13.4" transform="rotate(45 20 20)" fill="#C6A15B" />
+            </svg>
+            <span class="hilm-brand-word">Hilm</span>
+        </a>
+
+        {{! Center: Desktop Navigation with Dropdowns }}
+        <nav class="hilm-desktop-nav d-none d-lg-flex align-items-center" aria-label="Primary navigation">
+            <div class="hilm-nav-item has-dropdown">
+                <a class="hilm-nav-link" href="{{urls.courses}}">
+                    {{#str}} nav_courses, theme_hilm {{/str}} <i class="fa fa-angle-down ms-1"></i>
+                </a>
+                <div class="hilm-dropdown-menu">
+                    <a href="{{urls.courses}}">Browse All Courses</a>
+                    {{#featuredcourses}}
+                        <a href="{{url}}">{{fullname}}</a>
+                    {{/featuredcourses}}
+                </div>
+            </div>
+
+            <a class="hilm-nav-link" href="{{urls.howitworks}}">{{#str}} nav_howitworks, theme_hilm {{/str}}</a>
+
+            <div class="hilm-nav-item has-dropdown">
+                <a class="hilm-nav-link" href="{{urls.home}}#hilm-portals">
+                    Portals <i class="fa fa-angle-down ms-1"></i>
+                </a>
+                <div class="hilm-dropdown-menu">
+                    <a href="{{urls.mybatches}}">Student &amp; Teacher Batches</a>
+                    <a href="{{urls.parentportal}}">Parent Monitoring Portal</a>
+                    <a href="{{urls.zoominvites}}">Zoom Live Class Invitations</a>
+                    <a href="{{urls.verifycert}}">Verify Certificate</a>
+                    {{#isadmin}}
+                        <a href="{{urls.batches}}">Admin Batches Console</a>
+                        <a href="{{urls.contactinbox}}">Contact Us Inquiries</a>
+                    {{/isadmin}}
+                </div>
+            </div>
+
+            <div class="hilm-nav-item has-dropdown">
+                <a class="hilm-nav-link" href="{{urls.donations}}">
+                    Support Us <i class="fa fa-angle-down ms-1"></i>
+                </a>
+                <div class="hilm-dropdown-menu">
+                    <a href="{{urls.donations}}?category=sponsor_student">Sponsor a Student</a>
+                    <a href="{{urls.donations}}?category=zakat">Zakat Contribution</a>
+                    <a href="{{urls.donations}}?category=sadaqah">Sadaqah &amp; General Donation</a>
+                </div>
+            </div>
+
+            <div class="hilm-nav-item has-dropdown">
+                <a class="hilm-nav-link" href="{{urls.about}}">
+                    About <i class="fa fa-angle-down ms-1"></i>
+                </a>
+                <div class="hilm-dropdown-menu">
+                    <a href="{{urls.about}}">About Us</a>
+                    <a href="{{urls.howitworks}}">Our Approach</a>
+                    <a href="{{urls.support}}">Support Center</a>
+                    <a href="{{urls.contact}}">Contact Us</a>
+                </div>
+            </div>
+        </nav>
+
+        {{! Right: Search, Language Selector, Donate Pill, Solid Sign In Button }}
+        <div class="hilm-header-actions">
+            <a href="{{urls.search}}" class="hilm-icon-action d-none d-md-inline-flex" aria-label="Search courses" title="Search courses">
+                <i class="fa fa-search"></i>
+            </a>
+
+            <div class="dropdown">
+                <button class="hilm-lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa fa-globe"></i>
+                    <span>{{langshort}}</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end hilm-lang-menu">
+                    <li><a class="dropdown-item" href="{{urls.lang_en}}">English (EN)</a></li>
+                    <li><a class="dropdown-item" href="{{urls.lang_ur}}">اردو (Urdu — RTL)</a></li>
+                    <li><a class="dropdown-item" href="{{urls.lang_fr}}">Français (FR)</a></li>
+                    <li><a class="dropdown-item" href="{{urls.lang_ar}}">العربية (AR — RTL)</a></li>
+                </ul>
+            </div>
+
+            <span class="hilm-nav-divider d-none d-md-inline-block"></span>
+
+            <a href="{{urls.donations}}" class="hilm-donate-pill d-none d-sm-inline-flex">
+                <i class="fa fa-heart"></i>
+                <span>{{#str}} nav_donate, theme_hilm {{/str}}</span>
+            </a>
+
+            {{#isloggedin}}
+                {{#btn_dashboard}}
+                    {{> local_hilm_button/button }}
+                {{/btn_dashboard}}
+            {{/isloggedin}}
+            {{^isloggedin}}
+                {{#btn_signin}}
+                    {{> local_hilm_button/button }}
+                {{/btn_signin}}
+            {{/isloggedin}}
+        </div>
+    </div>
+</header>

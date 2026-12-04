@@ -1,0 +1,90 @@
+{{!
+    @template core/loginform
+    Pixel-matched HILM Institute "Welcome Back" Sign In form reusing local_hilm_input & local_hilm_button.
+}}
+<div class="hilm-auth-inner">
+    <div class="hilm-auth-header">
+        <div class="hilm-auth-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1 class="hilm-auth-title">Welcome Back</h1>
+        <p class="hilm-auth-subtitle">Sign in to continue your learning journey</p>
+    </div>
+
+    {{#maintenance}}
+        <div class="hilm-auth-alert hilm-auth-alert--error" role="alert">{{{maintenance}}}</div>
+    {{/maintenance}}
+
+    {{#error}}
+        <div class="hilm-auth-alert hilm-auth-alert--error" id="loginerrormessage" role="alert">{{error}}</div>
+    {{/error}}
+
+    {{#info}}
+        <div class="hilm-auth-alert hilm-auth-alert--info" id="logininfomessage" role="status">{{info}}</div>
+    {{/info}}
+
+    {{#showloginform}}
+        <form class="hilm-auth-form" action="{{loginurl}}" method="post" id="login">
+            <input id="anchor" type="hidden" name="anchor" value="">
+            <script>document.getElementById('anchor').value = location.hash;</script>
+            <input type="hidden" name="logintoken" value="{{logintoken}}">
+
+            {{#hilmemailfield}}
+                {{> local_hilm_input/input }}
+            {{/hilmemailfield}}
+
+            {{#hilmpasswordfield}}
+                {{> local_hilm_input/input }}
+            {{/hilmpasswordfield}}
+
+            {{#recaptcha}}
+                <div class="mb-3">{{{recaptcha}}}</div>
+            {{/recaptcha}}
+
+            <div class="hilm-auth-row">
+                <label class="hilm-auth-check" for="rememberusername">
+                    <input type="checkbox" name="rememberusername" id="rememberusername" value="1" {{#username}}checked{{/username}} />
+                    <span class="hilm-auth-check__box" aria-hidden="true"></span>
+                    <span>Remember me</span>
+                </label>
+                <a href="{{forgotpasswordurl}}" class="hilm-auth-link">Forgot password?</a>
+            </div>
+
+            <div class="hilm-auth-cta">
+                {{#hilmsigninbtn}}
+                    {{> local_hilm_button/button }}
+                {{/hilmsigninbtn}}
+            </div>
+        </form>
+    {{/showloginform}}
+
+    <div class="hilm-auth-footer">
+        <p class="hilm-auth-switch">
+            Don't have an account? <a href="{{hilmsignupurl}}" class="hilm-auth-link hilm-auth-link--strong">Sign Up</a>
+        </p>
+        <p class="hilm-auth-guest">
+            <a href="{{hilmhomeurl}}" class="hilm-auth-guest-link">Continue as Guest <span aria-hidden="true">&rarr;</span></a>
+        </p>
+    </div>
+</div>
+
+{{#js}}
+    {{^error}}
+        {{#autofocusform}}
+            require(['core_form/events'], function(FormEvent) {
+                function autoFocus() {
+                    const userNameField = document.getElementById('username');
+                    const passwordField = document.getElementById('password');
+                    if (userNameField && userNameField.value.length === 0) {
+                        userNameField.focus();
+                    } else if (passwordField) {
+                        passwordField.focus();
+                    }
+                }
+                autoFocus();
+                window.addEventListener(FormEvent.eventTypes.fieldStructureChanged, autoFocus);
+            });
+        {{/autofocusform}}
+    {{/error}}
+    require(['core_form/submit'], function(Submit) {
+        Submit.init("loginbtn");
+    });
+{{/js}}

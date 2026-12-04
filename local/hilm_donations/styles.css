@@ -1,0 +1,487 @@
+/* ============================================================================
+   local_hilm_donations — Support HILM Pixel-Matched Donation Page Styles
+   ============================================================================ */
+
+.hilm-donate-shell {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.hilm-donate-card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    box-shadow: 0 6px 28px rgba(15, 23, 42, 0.045), 0 1px 4px rgba(15, 23, 42, 0.025);
+    padding: 2.25rem 2.6rem 2.6rem;
+}
+
+@media (max-width: 767px) {
+    .hilm-donate-card {
+        padding: 1.5rem 1.25rem 1.75rem;
+    }
+}
+
+/* Header Bar inside Card */
+.hilm-donate-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.85rem;
+    flex-wrap: wrap;
+}
+
+.hilm-donate-head__left {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.hilm-donate-icon-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #253F75;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hilm-donate-icon-badge svg {
+    width: 20px;
+    height: 20px;
+}
+
+.hilm-donate-title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 0.1rem;
+    line-height: 1.25;
+}
+
+.hilm-donate-subtitle {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    color: #6B7280;
+    margin: 0;
+}
+
+.hilm-donate-secure-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #6B7280;
+}
+
+.hilm-donate-secure-tag svg {
+    width: 16px;
+    height: 16px;
+    color: #6B7280;
+}
+
+/* 2-Column Main Grid */
+.hilm-donate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.04fr;
+    gap: 2.35rem;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .hilm-donate-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+}
+
+/* Live Interactive Dark Credit Card Preview */
+.hilm-cc-preview {
+    position: relative;
+    border-radius: 16px;
+    padding: 1.5rem 1.65rem;
+    min-height: 224px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #2D2F34 0%, #1D1F23 56%, #141619 100%);
+    color: #FFFFFF;
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.22), 0 4px 10px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    user-select: none;
+}
+
+.hilm-cc-preview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.065) 0%, transparent 56%);
+    pointer-events: none;
+}
+
+.hilm-cc-top,
+.hilm-cc-middle,
+.hilm-cc-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.hilm-cc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.hilm-cc-chip-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hilm-cc-chip {
+    width: 44px;
+    height: 32px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #F4C44E 0%, #DF9F28 55%, #C98A1A 100%);
+    position: relative;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.hilm-cc-chip::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid rgba(120, 75, 10, 0.32);
+    border-right: 1px solid rgba(120, 75, 10, 0.32);
+}
+
+.hilm-cc-chip::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    border-top: 1px solid rgba(120, 75, 10, 0.32);
+    border-bottom: 1px solid rgba(120, 75, 10, 0.32);
+}
+
+.hilm-cc-brand-label {
+    margin-top: 0.48rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.56);
+}
+
+.hilm-cc-logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+}
+
+.hilm-cc-circles {
+    display: inline-flex;
+    align-items: center;
+}
+
+.hilm-cc-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.hilm-cc-circle--red {
+    background: #EB001B;
+}
+
+.hilm-cc-circle--amber {
+    background: #F79E1B;
+    margin-left: -10px;
+    opacity: 0.92;
+}
+
+.hilm-cc-brand-badge {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #FFFFFF;
+}
+
+.hilm-cc-middle {
+    margin: 1.45rem 0 1.35rem;
+}
+
+.hilm-cc-number {
+    font-family: 'Jost', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.24rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #FFFFFF;
+    white-space: nowrap;
+}
+
+.hilm-cc-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.hilm-cc-meta-label {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.52);
+    margin-bottom: 0.16rem;
+}
+
+.hilm-cc-meta-val {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hilm-cc-expires {
+    text-align: right;
+}
+
+/* Amount Selector */
+.hilm-amount-section {
+    margin-top: 1.4rem;
+}
+
+.hilm-amount-label {
+    display: block;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.65rem;
+}
+
+.hilm-amount-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+}
+
+.hilm-amount-btn {
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    color: #111827;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.hilm-amount-btn:hover:not(.is-active) {
+    border-color: #253F75;
+    color: #253F75;
+    background: #F8FAFC;
+}
+
+.hilm-amount-btn.is-active {
+    background: #EEF2F9;
+    border: 1.5px solid #253F75;
+    color: #253F75;
+    font-weight: 700;
+}
+
+.hilm-amount-custom {
+    width: 100%;
+    height: 44px;
+    margin-top: 0.65rem;
+    padding: 0 1rem;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    color: #111827;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hilm-amount-custom::placeholder {
+    color: #9CA3AF;
+}
+
+.hilm-amount-custom:focus {
+    border-color: #253F75;
+    box-shadow: 0 0 0 3px rgba(37, 63, 117, 0.12);
+}
+
+/* Right Column Form Row */
+.hilm-donate-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+}
+
+@media (max-width: 480px) {
+    .hilm-donate-two-col {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.hilm-donate-form .hilm-field {
+    margin-bottom: 1.05rem;
+}
+
+.hilm-donate-form .hilm-field__control {
+    height: 45px;
+    font-size: 0.86rem;
+}
+
+/* Secure Info Callout */
+.hilm-secure-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #F4F5F7;
+    border: 1px solid #ECEEF2;
+    border-radius: 8px;
+    padding: 0.78rem 0.95rem;
+    margin: 0.2rem 0 1.25rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.76rem;
+    color: #4B5563;
+    line-height: 1.4;
+}
+
+.hilm-secure-banner svg {
+    width: 15px;
+    height: 15px;
+    color: #6B7280;
+    flex-shrink: 0;
+}
+
+.hilm-secure-banner strong {
+    color: #1F2937;
+    font-weight: 600;
+}
+
+/* Donate Submit Button (Reusing local_hilm_button) */
+.hilm-btn.hilm-donate-submit {
+    width: 100%;
+    height: 46px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    box-shadow: 0 4px 12px rgba(37, 63, 117, 0.2);
+}
+
+.hilm-btn.hilm-donate-submit.is-muted {
+    background-color: #8896B2;
+    border-color: #8896B2;
+    box-shadow: none;
+}
+
+.hilm-btn.hilm-donate-submit.is-muted:hover {
+    background-color: #253F75;
+    border-color: #253F75;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 63, 117, 0.24);
+}
+
+/* Receipt View */
+.hilm-receipt-wrap {
+    max-width: 540px;
+    margin: 0.5rem auto;
+    text-align: center;
+}
+
+.hilm-receipt-badge {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: #E6F4EE;
+    color: #14533C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hilm-receipt-badge svg {
+    width: 28px;
+    height: 28px;
+}
+
+.hilm-receipt-box {
+    text-align: left;
+    background: #F9FAFB;
+    border: 1px dashed rgba(37, 63, 117, 0.28);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0 1.75rem;
+}
+
+.hilm-receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 0.86rem;
+}
+
+.hilm-receipt-row:last-child {
+    border-bottom: none;
+    padding-top: 0.85rem;
+    font-size: 1.05rem;
+}
+
+.hilm-receipt-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+@media print {
+    .hilm-header,
+    .hilm-footer,
+    .hilm-ai-fab,
+    .hilm-receipt-actions {
+        display: none !important;
+    }
+    .hilm-public-main {
+        padding: 0 !important;
+        background: #FFFFFF !important;
+    }
+    .hilm-donate-card {
+        box-shadow: none !important;
+        border: none !important;
+    }
+}

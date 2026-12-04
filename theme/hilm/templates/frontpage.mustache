@@ -1,0 +1,386 @@
+{{!
+    @template theme_hilm/frontpage
+    Pixel-matched HILM Institute Moodle Frontpage reusing local_hilm_button (Solid & Outlined).
+}}
+{{{ output.doctype }}}
+<html {{{ output.htmlattributes }}}>
+<head>
+    <title>{{{ output.page_title }}}</title>
+    <link rel="shortcut icon" href="{{logourl}}" />
+    {{{ output.standard_head_html }}}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body {{{ bodyattributes }}}>
+{{{ output.standard_top_of_body_html }}}
+
+{{> theme_hilm/navbar }}
+
+<main id="hilm-main">
+    {{! =====================================================================
+        1. HERO SECTION (Midnight Navy + Embossed Qur'an Photo + Stats)
+        ===================================================================== }}
+    <section class="hilm-hero" id="top">
+        <div class="hilm-hero-bg" style="background-image: url('{{heroimageurl}}');"></div>
+        <div class="hilm-hero-veil"></div>
+        <div class="hilm-hero-watermark" aria-hidden="true">حلم</div>
+
+        <div class="container position-relative" style="z-index: 5;">
+            <div class="hilm-hero-inner">
+                <div class="hilm-bismillah">{{#str}} bismillah, theme_hilm {{/str}}</div>
+                <div class="hilm-hero-kicker">{{#str}} structuredlms, theme_hilm {{/str}}</div>
+
+                <h1 class="hilm-hero-title">
+                    Empowering<br />
+                    Ummah Learning<br />
+                    with <span class="hilm-hero-accent">Hilm.</span>
+                </h1>
+
+                <p class="hilm-hero-lead">
+                    A complete Learning Management System combining live classes, controlled recordings, assignments, exams, parent monitoring, and certificates — all structured around teacher-led batches.
+                </p>
+
+                <div class="hilm-hero-actions">
+                    {{#btn_hero_browse}}
+                        {{> local_hilm_button/button }}
+                    {{/btn_hero_browse}}
+                    {{#btn_hero_learn}}
+                        {{> local_hilm_button/button }}
+                    {{/btn_hero_learn}}
+                </div>
+
+                <div class="hilm-stats-row">
+                    <div class="hilm-stat-item">
+                        <div class="hilm-stat-num">{{stats.students}}</div>
+                        <div class="hilm-stat-lbl">STUDENTS</div>
+                    </div>
+                    <div class="hilm-stat-item">
+                        <div class="hilm-stat-num">{{stats.teachers}}</div>
+                        <div class="hilm-stat-lbl">TEACHERS</div>
+                    </div>
+                    <div class="hilm-stat-item">
+                        <div class="hilm-stat-num">{{stats.courses}}</div>
+                        <div class="hilm-stat-lbl">COURSES</div>
+                    </div>
+                    <div class="hilm-stat-item">
+                        <div class="hilm-stat-num">{{stats.countries}}</div>
+                        <div class="hilm-stat-lbl">COUNTRIES</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{! =====================================================================
+        2. MEANING BAND (Light Surface — Giant Arabic Kufi حِلم + Story)
+        ===================================================================== }}
+    <section class="hilm-meaning-band" id="hilm-about">
+        <div class="container">
+            <div class="hilm-meaning-grid">
+                <div class="hilm-meaning-left">
+                    <div class="hilm-arabic-word" dir="rtl">حِلم</div>
+                    <div class="hilm-arabic-pron">HILM — PRONOUNCED &ldquo;HILM&rdquo;</div>
+                </div>
+
+                <div class="hilm-meaning-right">
+                    <span class="hilm-kicker-dark">THE IDEA BEHIND THE NAME</span>
+                    <h2 class="hilm-heading-dark">
+                        Structured Education<br />
+                        With Gentleness &amp; Wisdom.
+                    </h2>
+                    <p class="hilm-copy-muted">
+                        Hilm is the quiet strength the Prophet ﷺ was known for — patience that teaches, calm that corrects, knowledge that never rushes past character.
+                    </p>
+                    <p class="hilm-copy-muted mb-0">
+                        We built this LMS on that same foundation: structured batch-based learning where admins guide with clarity, teachers nurture without haste, students grow with confidence, and parents stay informed every step of the way.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{! =====================================================================
+        3. FOUR PORTALS, ONE PLATFORM (#253F75 Royal Navy + Hairline Grid)
+        ===================================================================== }}
+    <section class="hilm-portals-section" id="hilm-portals">
+        <div class="container">
+            <div class="hilm-section-intro">
+                <span class="hilm-kicker-light">FOUR PORTALS, ONE PLATFORM</span>
+                <h2 class="hilm-heading-light">Built around everyone who<br />makes learning possible.</h2>
+            </div>
+
+            <div class="hilm-portals-grid">
+                {{! Role 01 — Admin }}
+                <div class="hilm-portal-col">
+                    <span class="hilm-role-index">ROLE 01 — ADMIN</span>
+                    <svg class="hilm-role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+                        <path d="M9 12l2 2 4-4" />
+                    </svg>
+                    <h3>Admin</h3>
+                    <p>Control everything from one dashboard. Manage batches, courses, users, and content with complete oversight.</p>
+                    <ul>
+                        <li>Manage courses &amp; recorded lectures</li>
+                        <li>Create batches &amp; assign teachers</li>
+                        <li>Handle enrollments &amp; payments</li>
+                        <li>Monitor audit &amp; activity logs</li>
+                    </ul>
+                </div>
+
+                {{! Role 02 — Teacher }}
+                <div class="hilm-portal-col">
+                    <span class="hilm-role-index">ROLE 02 — TEACHER</span>
+                    <svg class="hilm-role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+                    </svg>
+                    <h3>Teacher</h3>
+                    <p>Lead live classes, upload recordings, grade assignments, and track student progress — all in one place.</p>
+                    <ul>
+                        <li>Conduct live classes via Zoom</li>
+                        <li>Create &amp; grade assignments</li>
+                        <li>Create MCQ exams with auto-marking</li>
+                        <li>Answer student &amp; parent questions</li>
+                    </ul>
+                </div>
+
+                {{! Role 03 — Student }}
+                <div class="hilm-portal-col">
+                    <span class="hilm-role-index">ROLE 03 — STUDENT</span>
+                    <svg class="hilm-role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                        <path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" />
+                    </svg>
+                    <h3>Student</h3>
+                    <p>Attend live sessions, access recorded lectures, submit work, and track your learning journey.</p>
+                    <ul>
+                        <li>Enroll in courses &amp; join batches</li>
+                        <li>Attend live classes &amp; track attendance</li>
+                        <li>Submit assignments &amp; take exams</li>
+                        <li>Earn certificates upon completion</li>
+                    </ul>
+                </div>
+
+                {{! Role 04 — Parent }}
+                <div class="hilm-portal-col">
+                    <span class="hilm-role-index">ROLE 04 — PARENT</span>
+                    <svg class="hilm-role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg>
+                    <h3>Parent</h3>
+                    <p>Monitor your child's progress, attendance, grades, and communicate with teachers — all transparently.</p>
+                    <ul>
+                        <li>View child's enrolled courses</li>
+                        <li>Track attendance &amp; progress</li>
+                        <li>Monitor assignment &amp; exam results</li>
+                        <li>Communicate with teachers</li>
+                    </ul>
+                </div>
+            </div>
+
+            {{! Guest Mode Full-Width Banner }}
+            <div class="hilm-guest-banner">
+                <div>
+                    <h4>Not ready to sign up? Try Guest Mode.</h4>
+                    <p>Browse courses, explore the platform, and use the AI chatbot — no account required. Sign up when you're ready to enroll.</p>
+                </div>
+                <div>
+                    {{#btn_guest_explore}}
+                        {{> local_hilm_button/button }}
+                    {{/btn_guest_explore}}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{! =====================================================================
+        4. CORE CAPABILITIES (Light Surface — 3x2 Thin Hairline Grid)
+        ===================================================================== }}
+    <section class="hilm-capabilities-section" id="hilm-capabilities">
+        <div class="container">
+            <div class="hilm-section-intro">
+                <span class="hilm-kicker-dark">CORE CAPABILITIES</span>
+                <h2 class="hilm-heading-dark">Everything a structured LMS<br />needs.</h2>
+                <p class="hilm-copy-muted mt-3">From live classes to certificates — built for teacher-led, batch-based education.</p>
+            </div>
+
+            <div class="hilm-cap-grid">
+                <div class="hilm-cap-cell">
+                    <svg class="hilm-cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="6" width="14" height="12" rx="2" />
+                        <path d="M16 10l6-3v10l-6-3v-4z" />
+                    </svg>
+                    <h4>Live Classes</h4>
+                    <p>Real-time virtual classrooms with screen sharing, chat, and engagement tools.</p>
+                </div>
+
+                <div class="hilm-cap-cell">
+                    <svg class="hilm-cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="4" width="18" height="6" rx="1.5" />
+                        <rect x="3" y="14" width="18" height="6" rx="1.5" />
+                    </svg>
+                    <h4>Batch Management</h4>
+                    <p>Organize students, schedules, and content by batches for structured learning.</p>
+                </div>
+
+                <div class="hilm-cap-cell">
+                    <svg class="hilm-cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9" />
+                        <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="none" />
+                    </svg>
+                    <h4>Recorded Lectures</h4>
+                    <p>Access anytime, anywhere. Perfect for review and catch-up.</p>
+                </div>
+
+                <div class="hilm-cap-cell">
+                    <svg class="hilm-cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="8" y1="13" x2="16" y2="13" />
+                        <line x1="8" y1="17" x2="13" y2="17" />
+                    </svg>
+                    <h4>Assignments &amp; Exams</h4>
+                    <p>Create, submit, and grade assessments — all within the platform.</p>
+                </div>
+
+                <div class="hilm-cap-cell">
+                    <svg class="hilm-cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9" />
+                        <polyline points="12 7 12 12 15.5 14" />
+                    </svg>
+                    <h4>Progress Tracking</h4>
+                    <p>Track performance with detailed analytics and reports.</p>
+                </div>
+
+                <div class="hilm-cap-cell">
+                    <svg class="hilm-cap-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="8" r="3.2" />
+                        <path d="M3 19c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5" />
+                        <circle cx="17" cy="9.5" r="2.4" />
+                        <path d="M16 14.5c2.5 0 5 1.7 5 4.5" />
+                    </svg>
+                    <h4>Parent Monitoring</h4>
+                    <p>Keep parents informed with real-time access to their child's progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{! =====================================================================
+        5. YOUR LEARNING JOURNEY (Glowing Blue S-Wave) + TESTIMONIALS (#253F75)
+        ===================================================================== }}
+    <section class="hilm-journey-section" id="hilm-journey">
+        <div class="container">
+            <div class="hilm-section-intro">
+                <span class="hilm-kicker-light">YOUR LEARNING JOURNEY</span>
+                <h2 class="hilm-heading-light">From enrollment to your<br />certificate.</h2>
+            </div>
+
+            {{! Glowing Blue S-Shaped Wave Connecting 4 Interactive Step Nodes }}
+            <div class="hilm-wave-wrap" id="hilmWaveWrap">
+                <svg class="hilm-wave-svg d-none d-md-block" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <filter id="hilmBlueGlow" x="-20%" y="-40%" width="140%" height="180%">
+                            <feGaussianBlur stdDeviation="4" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <path d="M 80 75 C 190 120, 260 128, 360 112 C 470 94, 540 34, 650 38 C 760 42, 835 66, 920 75"
+                          stroke="rgba(255,255,255,0.16)" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                    <path d="M 80 75 C 190 120, 260 128, 360 112 C 470 94, 540 34, 650 38 C 760 42, 835 66, 920 75"
+                          stroke="#3B82F6" stroke-width="3.5" fill="none" stroke-linecap="round" filter="url(#hilmBlueGlow)" />
+                    <path d="M 80 75 C 190 120, 260 128, 360 112 C 470 94, 540 34, 650 38 C 760 42, 835 66, 920 75"
+                          stroke="#93C5FD" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                </svg>
+
+                <div class="hilm-wave-steps">
+                    <div class="hilm-wave-step step-pos-1 is-done" data-step="0">
+                        <div class="hilm-step-circle"><i class="fa fa-check"></i></div>
+                        <div class="hilm-step-tick"></div>
+                        <h5>Enroll</h5>
+                        <p>Choose your course and join a batch that fits your schedule.</p>
+                    </div>
+                    <div class="hilm-wave-step step-pos-2 is-done" data-step="1">
+                        <div class="hilm-step-circle"><i class="fa fa-check"></i></div>
+                        <div class="hilm-step-tick"></div>
+                        <h5>Learn</h5>
+                        <p>Attend live classes and access recordings at your own pace.</p>
+                    </div>
+                    <div class="hilm-wave-step step-pos-3 is-done" data-step="2">
+                        <div class="hilm-step-circle"><i class="fa fa-check"></i></div>
+                        <div class="hilm-step-tick"></div>
+                        <h5>Practice</h5>
+                        <p>Complete assignments, take exams, and track your progress.</p>
+                    </div>
+                    <div class="hilm-wave-step step-pos-4 is-active" data-step="3">
+                        <div class="hilm-step-circle">04</div>
+                        <div class="hilm-step-tick"></div>
+                        <h5>Certify</h5>
+                        <p>Earn your certificate and showcase your achievement.</p>
+                    </div>
+                </div>
+            </div>
+
+            {{! Community Testimonial Carousel (Seamless Inside Same #253F75 Navy Band) }}
+            <div class="hilm-testimonials-block" id="hilm-testimonials">
+                <div class="hilm-quote-wrap">
+                    <span class="hilm-quote-mark left" aria-hidden="true">&ldquo;</span>
+                    <blockquote id="hilmTestimonialQuote">
+                        The structured curriculum and dedicated teachers have transformed my children's learning experience.
+                    </blockquote>
+                    <span class="hilm-quote-mark right" aria-hidden="true">&rdquo;</span>
+                </div>
+
+                <div class="hilm-testimonial-author">
+                    <div class="hilm-author-avatar" id="hilmTestimonialAvatar">AR</div>
+                    <div class="hilm-author-name" id="hilmTestimonialName">Aisha Rahman</div>
+                    <div class="hilm-author-role" id="hilmTestimonialRole">Parent of 2 Students</div>
+                    <div class="hilm-author-stars" id="hilmTestimonialStars" aria-label="5 out of 5 stars">
+                        <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="hilm-carousel-dots" id="hilmTestimonialDots" role="tablist" aria-label="Testimonials"></div>
+            </div>
+        </div>
+    </section>
+
+    {{! =====================================================================
+        6. BEGIN YOUR JOURNEY CTA (Clean Light Surface + Reusable Solid/Outline)
+        ===================================================================== }}
+    <section class="hilm-cta-section">
+        <div class="container text-center">
+            <span class="hilm-kicker-dark">BEGIN YOUR JOURNEY</span>
+            <h2 class="hilm-cta-heading">
+                Start learning with<br />
+                structure and Hilm.
+            </h2>
+            <p class="hilm-cta-desc">
+                Browse courses, join a batch, or explore as a guest. The door is open for students, teachers, parents, and admins alike.
+            </p>
+            <div class="hilm-cta-actions">
+                {{#btn_cta_browse}}
+                    {{> local_hilm_button/button }}
+                {{/btn_cta_browse}}
+                {{#btn_cta_guest}}
+                    {{> local_hilm_button/button }}
+                {{/btn_cta_guest}}
+            </div>
+        </div>
+    </section>
+
+    {{! Hidden Moodle core region so Moodle frontpage admin editing remains 100% functional }}
+    <div class="container py-2 d-none">
+        {{{ maincontent }}}
+    </div>
+</main>
+
+{{> theme_hilm/footer }}
+
+{{{ aiwidget }}}
+{{{ output.standard_end_of_body_html }}}
+</body>
+</html>

@@ -1,0 +1,40 @@
+// =============================================================================
+// HILM Institute LMS — Pre-SCSS Bootstrap 5 Variable Overrides
+// =============================================================================
+
+// Brand Color Tokens
+$hilm-navy-deep:      #031329 !default;
+$hilm-navy:           #0D2448 !default;
+$hilm-navy-royal:     #1C396E !default;
+$hilm-gold:           #C6A15B !default;
+$hilm-gold-light:     #E4C78A !default;
+$hilm-gold-dark:      #9E7B3A !default;
+$hilm-ivory:          #FAF8F3 !default;
+$hilm-parchment:      #F2ECE0 !default;
+$hilm-emerald:        #163B33 !default;
+$hilm-ink:            #102136 !default;
+$hilm-muted:          #526277 !default;
+
+// Override Bootstrap / Moodle Boost primary variables
+$primary:             $hilm-navy-royal !default;
+$secondary:           $hilm-gold !default;
+$success:             #1E6B52 !default;
+$info:                #2B5B9E !default;
+$warning:             #C68B2C !default;
+$danger:              #B53838 !default;
+$light:               $hilm-ivory !default;
+$dark:                $hilm-navy-deep !default;
+
+$body-bg:             $hilm-ivory !default;
+$body-color:          $hilm-ink !default;
+$font-family-sans-serif: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !default;
+$headings-font-family:   'Cormorant Garamond', Georgia, serif !default;
+$headings-font-weight:   600 !default;
+
+$border-radius:       0.5rem !default;
+$border-radius-lg:    0.85rem !default;
+$border-radius-sm:    0.35rem !default;
+$card-border-color:   rgba(13, 36, 72, 0.08) !default;
+$card-border-radius:  0.85rem !default;
+$input-border-color:  rgba(13, 36, 72, 0.16) !default;
+$input-focus-border-color: $hilm-gold !default;

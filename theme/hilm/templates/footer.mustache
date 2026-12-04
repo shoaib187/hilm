@@ -1,0 +1,79 @@
+{{!
+    @template theme_hilm/footer
+    Exact 4-Column Royal Navy Institutional Footer matching Reference Screenshot Page 4.
+}}
+<footer class="hilm-footer">
+    <div class="container">
+        <div class="hilm-footer-grid">
+            {{! Column 1: Brand + Social Icons }}
+            <div>
+                <a href="{{urls.home}}" class="hilm-brand mb-3">
+                    <svg viewBox="0 0 40 40" fill="none" class="hilm-logomark" aria-hidden="true">
+                        <rect x="20" y="4" width="22.6" height="22.6" transform="rotate(45 20 20)" stroke="#C6A15B" stroke-width="1.6" />
+                        <rect x="20" y="10.5" width="13.4" height="13.4" transform="rotate(45 20 20)" fill="#C6A15B" />
+                    </svg>
+                    <span class="hilm-brand-word">Hilm</span>
+                </a>
+                <p class="hilm-footer-desc">
+                    A complete Learning Management System for structured, teacher-led education — combining live classes, assignments, exams, and certificates.
+                </p>
+                <div class="hilm-social-row">
+                    <a href="#" aria-label="Instagram" class="hilm-social-btn"><i class="fa fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube" class="hilm-social-btn"><i class="fa fa-youtube-play"></i></a>
+                    <a href="#" aria-label="Twitter" class="hilm-social-btn"><i class="fa fa-twitter"></i></a>
+                </div>
+            </div>
+
+            {{! Column 2: Platform }}
+            <div>
+                <h5 class="hilm-footer-heading">PLATFORM</h5>
+                <ul class="hilm-footer-links">
+                    <li><a href="{{urls.about}}">About Hilm</a></li>
+                    <li><a href="{{urls.courses}}">Courses</a></li>
+                    <li><a href="{{urls.howitworks}}">How It Works</a></li>
+                    <li><a href="{{urls.donations}}">Donate</a></li>
+                </ul>
+            </div>
+
+            {{! Column 3: Access }}
+            <div>
+                <h5 class="hilm-footer-heading">ACCESS</h5>
+                <ul class="hilm-footer-links">
+                    <li><a href="{{urls.login}}">Student Login</a></li>
+                    <li><a href="{{urls.login}}">Teacher Login</a></li>
+                    <li><a href="{{urls.parentportal}}">Parent Login</a></li>
+                    <li><a href="{{urls.batches}}">Admin Login</a></li>
+                </ul>
+            </div>
+
+            {{! Column 4: Stay Updated + Newsletter + Support Mission }}
+            <div>
+                <h5 class="hilm-footer-heading">STAY UPDATED</h5>
+                <p class="hilm-footer-sub">New courses, straight to your inbox.</p>
+                <form class="hilm-newsletter" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Thank you for subscribing to Hilm updates!');">
+                    <input type="email" placeholder="Your email" aria-label="Your email" required />
+                    <button type="submit" aria-label="Subscribe">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m0 0l-4.5-4.5M16 10l-4.5 4.5" />
+                        </svg>
+                    </button>
+                </form>
+                <div class="hilm-footer-donate">
+                    <i class="fa fa-heart"></i>
+                    <span>Support our mission with a <a href="{{urls.donations}}">Donation</a></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hilm-footer-bottom">
+            <p class="mb-0">&copy; {{currentyear}} Hilm. Built with care for the ummah.</p>
+            <div class="hilm-footer-legal">
+                <a href="{{urls.verifycert}}">Verify Certificate</a>
+                <a href="{{urls.support}}">Help Center</a>
+                <a href="{{urls.contact}}">Contact Us</a>
+                <a href="{{urls.about}}">Privacy Policy</a>
+                <a href="{{urls.about}}">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>

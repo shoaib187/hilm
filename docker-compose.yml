@@ -1,0 +1,55 @@
+# HILM Institute Moodle 4.5 LTS Stack (Official Moodle HQ PHP 8.3 + PostgreSQL 16)
+# Launch locally with: docker compose up -d --build
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hilm_moodle_db
+    restart: always
+    environment:
+      POSTGRES_DB: hilm_moodle
+      POSTGRES_USER: hilm_admin
+      POSTGRES_PASSWORD: hilm_strong_password_change_me
+    volumes:
+      - hilm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hilm_admin -d hilm_moodle"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  moodle:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hilm-moodle:4.5
+    container_name: hilm_moodle_web
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment:
+      MOODLE_WWWROOT: "http://localhost:8080"
+      MOODLE_DB_HOST: postgres
+      MOODLE_DB_PORT: 5432
+      MOODLE_DB_NAME: hilm_moodle
+      MOODLE_DB_USER: hilm_admin
+      MOODLE_DB_PASS: hilm_strong_password_change_me
+      MOODLE_ADMIN_USER: admin
+      MOODLE_ADMIN_PASS: "HilmAdmin@2026!"
+      MOODLE_ADMIN_EMAIL: admin@hilminstitute.org
+    volumes:
+      - hilm_moodledata:/var/www/moodledata
+      # Live-mount HILM Theme & Custom Local Plugins directly into Moodle
+      - ./theme/hilm:/var/www/html/theme/hilm
+      - ./local/hilm_batches:/var/www/html/local/hilm_batches
+      - ./local/hilm_parent:/var/www/html/local/hilm_parent
+      - ./local/hilm_donations:/var/www/html/local/hilm_donations
+      - ./local/hilm_ai:/var/www/html/local/hilm_ai
+      - ./scripts:/opt/hilm-scripts
+
+volumes:
+  hilm_pgdata:
+  hilm_moodledata:

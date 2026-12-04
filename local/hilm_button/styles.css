@@ -1,0 +1,103 @@
+/* ============================================================================
+   local_hilm_button — Official Reusable Solid & Outlined UI Buttons
+   Automatically loaded by Moodle on every page across themes & local plugins!
+   ============================================================================ */
+
+.hilm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.65rem;
+    font-size: 0.76rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+    line-height: 1;
+}
+
+/* Sizes */
+.hilm-btn--sm {
+    padding: 0.62rem 1.15rem;
+    font-size: 0.72rem;
+}
+.hilm-btn--md {
+    padding: 0.85rem 1.65rem;
+    font-size: 0.76rem;
+}
+.hilm-btn--lg {
+    padding: 1rem 2.1rem;
+    font-size: 0.82rem;
+}
+
+/* Variant 1: SOLID Button (Official HILM Royal Navy #253F75) */
+.hilm-btn--solid {
+    background-color: #253F75;
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(2, 15, 42, 0.24);
+}
+.hilm-btn--solid.hilm-btn--dark {
+    background-color: #193161;
+    border-color: rgba(255, 255, 255, 0.22);
+}
+.hilm-btn--solid:hover,
+.hilm-btn--solid:focus {
+    background-color: #1B315E;
+    border-color: #365696;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(2, 15, 42, 0.32);
+}
+
+/* Variant 2: OUTLINED Button on Dark Navy Surface */
+.hilm-btn--outline.hilm-btn--dark {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #FFFFFF !important;
+}
+.hilm-btn--outline.hilm-btn--dark:hover,
+.hilm-btn--outline.hilm-btn--dark:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.65);
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+}
+
+/* Variant 2: OUTLINED Button on Light Surface */
+.hilm-btn--outline.hilm-btn--light {
+    background-color: #FFFFFF;
+    border-color: rgba(37, 63, 117, 0.28);
+    color: #16302B !important;
+}
+.hilm-btn--outline.hilm-btn--light:hover,
+.hilm-btn--outline.hilm-btn--light:focus {
+    background-color: rgba(37, 63, 117, 0.06);
+    border-color: #253F75;
+    color: #253F75 !important;
+    transform: translateY(-2px);
+}
+
+/* Arrow Micro-interaction */
+.hilm-btn__arrow {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.hilm-btn:hover .hilm-btn__arrow {
+    transform: translateX(3px);
+}
+body.dir-rtl .hilm-btn__arrow {
+    transform: scaleX(-1);
+}
+body.dir-rtl .hilm-btn:hover .hilm-btn__arrow {
+    transform: scaleX(-1) translateX(3px);
+}

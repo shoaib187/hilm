@@ -1,0 +1,30 @@
+{{!
+    @template theme_hilm/public
+    Public page shell with HILM Royal Navy Header + Light Canvas + 4-Column Royal Navy Footer.
+}}
+{{{ output.doctype }}}
+<html {{{ output.htmlattributes }}}>
+<head>
+    <title>{{{ output.page_title }}}</title>
+    <link rel="shortcut icon" href="{{logourl}}" />
+    {{{ output.standard_head_html }}}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body {{{ bodyattributes }}}>
+{{{ output.standard_top_of_body_html }}}
+
+{{> theme_hilm/navbar }}
+
+<main class="hilm-public-main">
+    {{{ maincontent }}}
+</main>
+
+{{> theme_hilm/footer }}
+
+{{#aienabled}}
+    {{{ aiwidget }}}
+{{/aienabled}}
+
+{{{ output.standard_end_of_body_html }}}
+</body>
+</html>

@@ -1,0 +1,1474 @@
+/* ============================================================================
+   local_hilm_pages — Styles for About Us, How It Works, Contact Us & Forgot Password
+   ============================================================================ */
+
+body.hilm-page-fullbleed .hilm-public-main {
+    padding: 62px 0 0 !important;
+    background-color: #F7F8FA;
+}
+
+.hilm-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Shared Royal Navy Page Hero Banner (About Us & Contact Us)
+   --------------------------------------------------------------------------- */
+.hilm-page-hero {
+    position: relative;
+    background: linear-gradient(125deg, #223B70 0%, #172B56 58%, #0E1F42 100%);
+    color: #FFFFFF;
+    padding: 4.5rem 0 4.25rem;
+    overflow: hidden;
+}
+
+.hilm-page-hero::before {
+    content: '';
+    position: absolute;
+    width: 540px;
+    height: 540px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    left: -160px;
+    top: -120px;
+    pointer-events: none;
+}
+
+.hilm-page-hero::after {
+    content: '';
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    right: -120px;
+    bottom: -220px;
+    pointer-events: none;
+}
+
+.hilm-page-hero--photo {
+    background-size: cover;
+    background-position: center;
+    padding: 5.25rem 0 5rem;
+}
+
+.hilm-page-hero--photo .hilm-page-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(16, 33, 66, 0.84) 0%, rgba(25, 47, 92, 0.58) 55%, rgba(16, 33, 66, 0.42) 100%);
+    z-index: 1;
+}
+
+.hilm-page-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+}
+
+.hilm-page-hero__bismillah {
+    font-family: 'Amiri', 'Reem Kufi', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 0.35rem;
+    line-height: 1.5;
+}
+
+.hilm-page-hero__title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(2.1rem, 3.8vw, 2.75rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.hilm-page-hero__sub {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.96rem;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 580px;
+}
+
+/* ---------------------------------------------------------------------------
+   ABOUT US PAGE
+   --------------------------------------------------------------------------- */
+.hilm-section {
+    padding: 4rem 0;
+}
+
+.hilm-section--white {
+    background: #FFFFFF;
+}
+
+.hilm-section--cream {
+    background: #FAF9F6;
+}
+
+.hilm-section--light {
+    background: #F7F8FA;
+}
+
+.hilm-section-head {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.hilm-ornament {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #253F75;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+}
+
+.hilm-ornament::before,
+.hilm-ornament::after {
+    content: '';
+    width: 34px;
+    height: 1.5px;
+    background: #253F75;
+    opacity: 0.65;
+}
+
+.hilm-ornament svg {
+    width: 17px;
+    height: 17px;
+}
+
+.hilm-sec-title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(1.65rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    color: #162E5A;
+    margin: 0 0 0.55rem;
+    letter-spacing: -0.015em;
+}
+
+.hilm-sec-sub {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+    color: #4B5563;
+    margin: 0 auto;
+    max-width: 600px;
+}
+
+/* Who We Are Card */
+.hilm-who-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+    padding: 3.25rem 3.75rem;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+    .hilm-who-card {
+        padding: 2rem 1.35rem;
+    }
+}
+
+.hilm-who-body {
+    max-width: 740px;
+    margin: 0 auto;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.94rem;
+    line-height: 1.78;
+    color: #374151;
+}
+
+.hilm-who-body p {
+    margin-bottom: 1.15rem;
+}
+
+.hilm-dropcap {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.35rem;
+    font-weight: 700;
+    color: #253F75;
+    line-height: 0.85;
+    margin-right: 0.12rem;
+}
+
+.hilm-who-quote {
+    background: #F1F3F6;
+    border-left: 3.5px solid #253F75;
+    border-radius: 0 8px 8px 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1.65rem 0 2rem;
+    font-style: italic;
+    font-weight: 600;
+    color: #162E5A;
+    font-size: 0.92rem;
+    line-height: 1.68;
+}
+
+/* Mission & Vision Dark Royal Navy Band */
+.hilm-mv-band {
+    background: linear-gradient(135deg, #253F75 0%, #182E5C 60%, #102042 100%);
+    padding: 4rem 0;
+    color: #FFFFFF;
+}
+
+.hilm-mv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+    max-width: 1020px;
+    margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+    .hilm-mv-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hilm-mv-card {
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 2.15rem 2.25rem;
+    backdrop-filter: blur(8px);
+}
+
+.hilm-mv-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.hilm-mv-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hilm-mv-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.hilm-mv-title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.hilm-mv-card p {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.72;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.95rem;
+}
+
+.hilm-mv-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Hadith Quote Box */
+.hilm-hadith-box {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #EAECEF;
+    border: 1px solid #DFE3E8;
+    border-radius: 10px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+}
+
+.hilm-hadith-mark {
+    font-family: Georgia, serif;
+    font-size: 3.1rem;
+    line-height: 0.8;
+    color: #9AA6B8;
+    margin-bottom: 0.85rem;
+}
+
+.hilm-hadith-text {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: #162E5A;
+    line-height: 1.5;
+    max-width: 580px;
+    margin: 0 auto 1.2rem;
+}
+
+.hilm-hadith-ref {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.82rem;
+    color: #6B7280;
+}
+
+.hilm-hadith-ref::before,
+.hilm-hadith-ref::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: #CBD5E1;
+}
+
+/* Management & Faculty Team Grid */
+.hilm-team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 991px) {
+    .hilm-team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    .hilm-team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hilm-team-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    padding: 1.85rem 1.25rem;
+    text-align: center;
+    box-shadow: 0 3px 16px rgba(15, 23, 42, 0.035);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hilm-team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.hilm-team-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    margin: 0 auto 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #F1F5F9;
+    box-shadow: 0 6px 16px rgba(22, 46, 90, 0.14);
+}
+
+.hilm-team-avatar--navy {
+    background: linear-gradient(145deg, #253F75 0%, #102042 100%);
+    color: #E4C78A;
+}
+
+.hilm-team-avatar--slate {
+    background: linear-gradient(145deg, #334E86 0%, #1D3361 100%);
+    color: #FFFFFF;
+}
+
+.hilm-team-avatar--emerald {
+    background: linear-gradient(145deg, #1E3A5F 0%, #0F2342 100%);
+    color: #E4C78A;
+}
+
+.hilm-team-avatar--dark {
+    background: linear-gradient(145deg, #1F2937 0%, #0B1120 100%);
+    color: #FFFFFF;
+}
+
+.hilm-team-initials {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.hilm-team-name {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #162E5A;
+    margin: 0 0 0.2rem;
+}
+
+.hilm-team-role {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.55rem;
+}
+
+.hilm-team-bio {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    color: #6B7280;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* Bottom Enroll CTA */
+.hilm-enroll-cta {
+    background: #FFFFFF;
+    border-top: 1px solid rgba(15, 23, 42, 0.05);
+    padding: 4.25rem 1.5rem;
+    text-align: center;
+}
+
+.hilm-enroll-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1F2937;
+    margin-bottom: 0.65rem;
+}
+
+.hilm-enroll-title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.75rem;
+}
+
+.hilm-enroll-sub {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.92rem;
+    color: #4B5563;
+    max-width: 520px;
+    margin: 0 auto 1.75rem;
+    line-height: 1.65;
+}
+
+.hilm-cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+/* ---------------------------------------------------------------------------
+   HOW IT WORKS / OUR APPROACH PAGE
+   --------------------------------------------------------------------------- */
+.hilm-approach-intro {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 12px;
+    padding: 1.85rem 2.1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+    margin-bottom: 3rem;
+}
+
+@media (max-width: 640px) {
+    .hilm-approach-intro {
+        flex-direction: column;
+    }
+}
+
+.hilm-approach-intro__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #EFF3FA;
+    color: #253F75;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hilm-approach-intro__title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.35rem;
+}
+
+.hilm-approach-intro__text {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.88rem;
+    color: #4B5563;
+    line-height: 1.68;
+    margin: 0;
+}
+
+/* 5 Alternating Split Step Cards */
+.hilm-steps-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 3.75rem;
+}
+
+.hilm-step-card {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 16px rgba(15, 23, 42, 0.03);
+}
+
+.hilm-step-card--flip {
+    grid-template-columns: 1fr 320px;
+}
+
+@media (max-width: 820px) {
+    .hilm-step-card,
+    .hilm-step-card--flip {
+        grid-template-columns: 1fr;
+    }
+    .hilm-step-card--flip .hilm-step-side {
+        order: -1;
+    }
+}
+
+.hilm-step-side {
+    padding: 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hilm-step-side--slate  { background: #EEF1F6; }
+.hilm-step-side--mint   { background: #E3F6EF; }
+.hilm-step-side--sky    { background: #E6F0FD; }
+.hilm-step-side--amber  { background: #FCF2E2; }
+.hilm-step-side--purple { background: #F1E9FC; }
+
+.hilm-step-top {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+.hilm-step-num {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.hilm-step-side--slate  .hilm-step-num { color: #B4C0D3; }
+.hilm-step-side--mint   .hilm-step-num { color: #A0DFC9; }
+.hilm-step-side--sky    .hilm-step-num { color: #A6C8F7; }
+.hilm-step-side--amber  .hilm-step-num { color: #F0CD93; }
+.hilm-step-side--purple .hilm-step-num { color: #CBB2F0; }
+
+.hilm-step-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.hilm-step-side--slate  .hilm-step-icon { color: #253F75; }
+.hilm-step-side--mint   .hilm-step-icon { color: #0F9D6E; }
+.hilm-step-side--sky    .hilm-step-icon { color: #2563EB; }
+.hilm-step-side--amber  .hilm-step-icon { color: #D97706; }
+.hilm-step-side--purple .hilm-step-icon { color: #7C3AED; }
+
+.hilm-step-heading {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.hilm-step-content {
+    padding: 1.85rem 2.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hilm-step-desc {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.88rem;
+    color: #374151;
+    line-height: 1.65;
+    margin: 0 0 1.15rem;
+}
+
+.hilm-step-bullets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+@media (max-width: 540px) {
+    .hilm-step-bullets {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hilm-step-bullets li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    color: #4B5563;
+}
+
+.hilm-step-bullets li svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.hilm-bullet--slate  svg { color: #253F75; }
+.hilm-bullet--mint   svg { color: #10B981; }
+.hilm-bullet--sky    svg { color: #3B82F6; }
+.hilm-bullet--amber  svg { color: #F59E0B; }
+.hilm-bullet--purple svg { color: #8B5CF6; }
+
+/* Academic Flow Pill Bar */
+.hilm-flow-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 12px;
+    padding: 1.75rem 1.5rem;
+    margin-bottom: 3.75rem;
+    box-shadow: 0 3px 16px rgba(15, 23, 42, 0.03);
+}
+
+.hilm-flow-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem 0.55rem;
+}
+
+.hilm-flow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    background: #FAFAFB;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1F2937;
+}
+
+.hilm-flow-arrow {
+    color: #CBD5E1;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Feature Grids (3x2, 2x2, 4-col) */
+.hilm-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+    margin-bottom: 3.75rem;
+}
+
+.hilm-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+    margin-bottom: 3.75rem;
+}
+
+.hilm-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+    margin-bottom: 3.25rem;
+}
+
+@media (max-width: 900px) {
+    .hilm-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .hilm-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .hilm-grid-3,
+    .hilm-grid-2,
+    .hilm-grid-4 { grid-template-columns: 1fr; }
+}
+
+.hilm-feat-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 10px;
+    padding: 1.45rem 1.45rem;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+}
+
+.hilm-feat-card--row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.hilm-feat-card--center {
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+}
+
+.hilm-feat-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+    flex-shrink: 0;
+}
+
+.hilm-feat-card--row .hilm-feat-badge {
+    margin-bottom: 0;
+}
+
+.hilm-feat-badge--slate  { background: #EEF1F6; color: #253F75; }
+.hilm-feat-badge--mint   { background: #E3F6EF; color: #0F9D6E; }
+.hilm-feat-badge--sky    { background: #E6F0FD; color: #2563EB; }
+.hilm-feat-badge--amber  { background: #FCF2E2; color: #D97706; }
+.hilm-feat-badge--purple { background: #F1E9FC; color: #7C3AED; }
+.hilm-feat-badge--rose   { background: #FCE8EE; color: #DB2777; }
+
+.hilm-feat-title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.35rem;
+}
+
+.hilm-feat-text {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    color: #6B7280;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* Ready to Start Dark Rounded CTA */
+.hilm-dark-cta {
+    background: linear-gradient(135deg, #10254D 0%, #091836 100%);
+    border-radius: 14px;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    color: #FFFFFF;
+    margin-bottom: 4rem;
+    box-shadow: 0 18px 40px rgba(9, 24, 54, 0.22);
+}
+
+.hilm-dark-cta__icon {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.85rem;
+}
+
+.hilm-dark-cta__title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(1.65rem, 2.8vw, 2rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 0.5rem;
+}
+
+.hilm-dark-cta__sub {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0 auto 1.65rem;
+    max-width: 520px;
+}
+
+/* ---------------------------------------------------------------------------
+   CONTACT US PAGE
+   --------------------------------------------------------------------------- */
+.hilm-contact-grid {
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+    gap: 1.75rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+    .hilm-contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hilm-contact-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    padding: 2.1rem 2.25rem;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+}
+
+.hilm-contact-card__title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 1.35rem;
+}
+
+.hilm-contact-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 600px) {
+    .hilm-contact-two-col {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.hilm-char-count {
+    text-align: right;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.72rem;
+    color: #6B7280;
+    margin-top: -0.75rem;
+    margin-bottom: 1.1rem;
+}
+
+.hilm-contact-sidebar {
+    background: linear-gradient(155deg, #253F75 0%, #1C3363 100%);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 2.1rem 1.85rem;
+    box-shadow: 0 10px 28px rgba(22, 46, 90, 0.18);
+}
+
+.hilm-contact-sidebar h3 {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 1.25rem;
+}
+
+.hilm-sidebar-block {
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hilm-sidebar-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.hilm-sidebar-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 0.85rem;
+}
+
+.hilm-hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 0.45rem;
+}
+
+.hilm-hours-row span:last-child {
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.hilm-social-circles {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.hilm-social-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hilm-social-circle:hover {
+    background: #C6A15B;
+    transform: translateY(-2px);
+}
+
+.hilm-quick-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hilm-quick-links li {
+    margin-bottom: 0.5rem;
+}
+
+.hilm-quick-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+}
+
+.hilm-quick-links a:hover {
+    color: #E4C78A;
+}
+
+/* 4 Contact Info Cards */
+.hilm-info-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+    .hilm-info-strip { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+    .hilm-info-strip { grid-template-columns: 1fr; }
+}
+
+.hilm-info-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 10px;
+    padding: 1.35rem 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hilm-info-card:hover {
+    border-color: rgba(37, 63, 117, 0.35);
+    transform: translateY(-2px);
+}
+
+.hilm-info-card__icon {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.15rem;
+    color: #374151;
+}
+
+.hilm-info-card__label {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.76rem;
+    color: #6B7280;
+    margin-top: 1.15rem;
+    margin-bottom: 0.22rem;
+}
+
+.hilm-info-card__val {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Interactive Map Container */
+.hilm-map-box {
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 3.5rem;
+}
+
+.hilm-map-placeholder {
+    padding: 2.5rem 1.5rem;
+}
+
+.hilm-map-placeholder svg {
+    width: 34px;
+    height: 34px;
+    color: #1F2937;
+    margin-bottom: 0.6rem;
+}
+
+.hilm-map-title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.2rem;
+}
+
+.hilm-map-sub {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    color: #6B7280;
+    margin-bottom: 1rem;
+}
+
+.hilm-map-iframe {
+    width: 100%;
+    height: 340px;
+    border: 0;
+    display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   FORGOT PASSWORD & CHECK YOUR EMAIL FLOW
+   --------------------------------------------------------------------------- */
+.hilm-fp-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #253F75;
+    margin: 0.45rem 0 0.65rem;
+}
+
+.hilm-fp-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.hilm-fp-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    background: #F4F5F7;
+    border: 1px solid #EAECEF;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.35rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    color: #374151;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.hilm-fp-notice svg {
+    width: 18px;
+    height: 18px;
+    color: #253F75;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.hilm-fp-hints {
+    list-style: none;
+    padding: 0;
+    margin: 0.35rem 0 1.45rem;
+    text-align: left;
+}
+
+.hilm-fp-hints li {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.76rem;
+    color: #4B5563;
+    margin-bottom: 0.32rem;
+    padding-left: 0.75rem;
+    position: relative;
+}
+
+.hilm-fp-hints li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: #6B7280;
+    font-weight: 700;
+}
+
+.hilm-fp-divider {
+    border-top: 1px solid #ECEEF2;
+    margin: 1.25rem 0 1rem;
+}
+
+.hilm-fp-support {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    color: #4B5563;
+    text-align: center;
+    margin: 0;
+}
+
+.hilm-fp-check-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #F1F3F6;
+    color: #253F75;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.5rem auto 1.15rem;
+}
+
+.hilm-fp-check-circle svg {
+    width: 34px;
+    height: 34px;
+}
+
+.hilm-fp-important {
+    background: #FEF9E7;
+    border: 1px solid #F6E2A8;
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    margin: 1.35rem 0 1.55rem;
+    text-align: left;
+}
+
+.hilm-fp-important__title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #9A5B13;
+    margin-bottom: 0.4rem;
+}
+
+.hilm-fp-important ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hilm-fp-important li {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.76rem;
+    color: #8A5311;
+    line-height: 1.55;
+    padding-left: 0.75rem;
+    position: relative;
+}
+
+.hilm-fp-important li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------------
+   SUPPORT CENTER PAGE
+   --------------------------------------------------------------------------- */
+.hilm-support-channels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 3.75rem;
+}
+
+@media (max-width: 960px) {
+    .hilm-support-channels {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    .hilm-support-channels {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hilm-channel-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.055);
+    border-radius: 12px;
+    padding: 1.55rem 1.45rem;
+    box-shadow: 0 3px 16px rgba(15, 23, 42, 0.03);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.hilm-channel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07);
+    border-color: rgba(37, 63, 117, 0.2);
+}
+
+.hilm-channel-title {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.45rem;
+}
+
+.hilm-channel-desc {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    color: #4B5563;
+    line-height: 1.55;
+    margin: 0 0 0.75rem;
+}
+
+.hilm-channel-meta {
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.72rem;
+    color: #9CA3AF;
+    margin-bottom: 0.9rem;
+}
+
+.hilm-channel-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.hilm-channel-link--slate { color: #253F75; }
+.hilm-channel-link--mint  { color: #0F9D6E; }
+.hilm-channel-link--sky   { color: #2563EB; }
+.hilm-channel-link--amber { color: #D97706; }
+
+.hilm-channel-link:hover {
+    text-decoration: underline;
+}
+
+/* Help Resources 3x2 Cards */
+.hilm-resource-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.055);
+    border-radius: 10px;
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    text-decoration: none !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hilm-resource-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(37, 63, 117, 0.28);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.hilm-resource-card .hilm-feat-badge {
+    margin-bottom: 0;
+}
+
+/* FAQ Category Tabs */
+.hilm-faq-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 1.65rem;
+}
+
+.hilm-faq-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 7px;
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    color: #374151;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.hilm-faq-tab svg {
+    width: 15px;
+    height: 15px;
+}
+
+.hilm-faq-tab:hover:not(.is-active) {
+    border-color: #253F75;
+    color: #253F75;
+    background: #F8FAFC;
+}
+
+.hilm-faq-tab.is-active {
+    background: #253F75;
+    border-color: #253F75;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(37, 63, 117, 0.22);
+}
+
+/* FAQ Accordions */
+.hilm-faq-list {
+    max-width: 820px;
+    margin: 0 auto 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.hilm-faq-panel {
+    display: none;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.hilm-faq-panel.is-active {
+    display: flex;
+}
+
+.hilm-faq-item {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.065);
+    border-radius: 9px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hilm-faq-item.is-open {
+    border-color: rgba(37, 63, 117, 0.28);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.045);
+}
+
+.hilm-faq-q {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1.05rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.hilm-faq-q__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hilm-faq-q__icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #EEF1F6;
+    color: #253F75;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.hilm-faq-q__chev {
+    width: 16px;
+    height: 16px;
+    color: #6B7280;
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+}
+
+.hilm-faq-item.is-open .hilm-faq-q__chev {
+    transform: rotate(180deg);
+    color: #253F75;
+}
+
+.hilm-faq-a {
+    display: none;
+    padding: 0 1.25rem 1.15rem 3.5rem;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.85rem;
+    color: #4B5563;
+    line-height: 1.65;
+}
+
+.hilm-faq-item.is-open .hilm-faq-a {
+    display: block;
+}
+

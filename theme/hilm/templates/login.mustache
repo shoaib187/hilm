@@ -1,0 +1,24 @@
+{{!
+    @template theme_hilm/login
+    Clean centered auth canvas layout for HILM Institute Sign In & Sign Up pages.
+}}
+{{{ output.doctype }}}
+<html {{{ output.htmlattributes }}}>
+<head>
+    <title>{{{ output.page_title }}}</title>
+    <link rel="shortcut icon" href="{{logourl}}" />
+    {{{ output.standard_head_html }}}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body {{{ bodyattributes }}}>
+{{{ output.standard_top_of_body_html }}}
+
+<main class="hilm-auth-page">
+    <div class="hilm-auth-card">
+        {{{ maincontent }}}
+    </div>
+</main>
+
+{{{ output.standard_end_of_body_html }}}
+</body>
+</html>

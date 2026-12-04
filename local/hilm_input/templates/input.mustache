@@ -1,0 +1,83 @@
+{{!
+    @template local_hilm_input/input
+    Reusable HILM UI Input Field Component with circular icon badges & password eye toggle.
+}}
+<div class="hilm-field {{#haserror}}has-error{{/haserror}} {{extraclass}}">
+    {{#haslabel}}
+        <label class="hilm-field__label" for="{{id}}">
+            {{label}}{{#showreqstar}} <span class="hilm-field__req">*</span>{{/showreqstar}}
+        </label>
+    {{/haslabel}}
+
+    <div class="hilm-field__box {{#haslefticon}}has-left-icon{{/haslefticon}} {{#showeye}}has-right-icon{{/showeye}}">
+        {{#haslefticon}}
+            <span class="hilm-field__icon hilm-field__icon--left" aria-hidden="true">
+                {{{lefticonsvg}}}
+            </span>
+        {{/haslefticon}}
+
+        {{#isstandard}}
+            <input
+                type="{{type}}"
+                id="{{id}}"
+                name="{{name}}"
+                class="hilm-field__control"
+                placeholder="{{placeholder}}"
+                value="{{value}}"
+                {{#required}}required{{/required}}
+                {{#autocomplete}}autocomplete="{{autocomplete}}"{{/autocomplete}}
+                {{#min}}min="{{min}}"{{/min}}
+                {{#max}}max="{{max}}"{{/max}}
+                {{#step}}step="{{step}}"{{/step}}
+            />
+        {{/isstandard}}
+
+        {{#istextarea}}
+            <textarea
+                id="{{id}}"
+                name="{{name}}"
+                rows="{{rows}}"
+                class="hilm-field__control hilm-field__control--textarea"
+                placeholder="{{placeholder}}"
+                {{#required}}required{{/required}}
+            >{{value}}</textarea>
+        {{/istextarea}}
+
+        {{#isselect}}
+            <select
+                id="{{id}}"
+                name="{{name}}"
+                class="hilm-field__control hilm-field__control--select"
+                {{#required}}required{{/required}}
+            >
+                {{#selectoptions}}
+                    <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                {{/selectoptions}}
+            </select>
+        {{/isselect}}
+
+        {{#showeye}}
+            <button
+                type="button"
+                class="hilm-field__icon hilm-field__icon--right hilm-field__eye"
+                aria-label="Toggle password visibility"
+                onclick="var inp=document.getElementById('{{id}}'); if(inp){ var isP=inp.type==='password'; inp.type=isP?'text':'password'; this.classList.toggle('is-visible', isP); }"
+            >
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/>
+                    <circle cx="12" cy="12" r="2.8"/>
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path stroke-linecap="round" d="M3 3l18 18M10.6 10.6a2.8 2.8 0 003.8 3.8M9.9 5.2A9.8 9.8 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17.8 17.8 0 01-3.3 4.3M6.2 7.5A17.7 17.7 0 002.5 12s3.5 6.5 9.5 6.5c1.5 0 2.9-.3 4.1-.9"/>
+                </svg>
+            </button>
+        {{/showeye}}
+    </div>
+
+    {{#haserror}}
+        <div class="hilm-field__error">{{error}}</div>
+    {{/haserror}}
+    {{#hashint}}
+        <div class="hilm-field__hint">{{hint}}</div>
+    {{/hashint}}
+</div>
